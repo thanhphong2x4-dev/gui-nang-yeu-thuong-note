@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Một Chút Nắng ☀️ – Chiến Dịch Thiện Nguyện</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- ✅ FONT FIX: Be Vietnam Pro (UI) + Patrick Hand (thiệp) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Patrick+Hand&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================
+   DESIGN TOKENS
+   ============================ */
+:root {
+  --amber:      #F59E0B;
+  --amber-deep: #D97706;
+  --amber-soft: #FEF3C7;
+  --amber-pale: #FFFBEB;
+  --coral:      #FB923C;
+  --coral-deep: #EA580C;
+  --cream:      #FEFCE8;
+  --warm-white: #FFFDF5;
+
+  --ink:        #1C1408;
+  --ink-mid:    #5C3D1A;
+  --ink-soft:   #92703E;
+  --ink-muted:  #C4996A;
+
+  --border:     rgba(245,158,11,0.18);
+  --shadow-sm:  0 2px 8px rgba(245,158,11,0.10);
+  --shadow-md:  0 6px 24px rgba(245,158,11,0.14), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg:  0 16px 48px rgba(245,158,11,0.18), 0 4px 12px rgba(0,0,0,0.07);
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --ease:       cubic-bezier(.4,0,.2,1);
+
+  /* ✅ Font variables — easy to change */
+  --font-ui:    'Be Vietnam Pro', sans-serif;
+  --font-card:  'Patrick Hand', 'Be Vietnam Pro', sans-serif;
+  --font-brand: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+}
+
+/* ============================
+   RESET
+   ============================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-ui);
+  background: var(--warm-white);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* ✅ Vietnamese rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================
+   BACKGROUND
+   ============================ */
+.page-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(251,146,60,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 85% 80%, rgba(245,158,11,0.10) 0%, transparent 55%),
+    linear-gradient(160deg, #FFFBEB 0%, #FFFDF5 50%, #FFF7ED 100%);
+}
+.sun-rays {
+  position: fixed; top: -120px; right: -120px;
+  width: 380px; height: 380px; z-index: 0; pointer-events: none;
+  opacity: 0.07;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, var(--amber) 2deg, transparent 4deg,
+    transparent 20deg, var(--amber) 22deg, transparent 24deg,
+    transparent 40deg, var(--amber) 42deg, transparent 44deg,
+    transparent 60deg, var(--amber) 62deg, transparent 64deg,
+    transparent 80deg, var(--amber) 82deg, transparent 84deg,
+    transparent 100deg, var(--amber) 102deg, transparent 104deg,
+    transparent 120deg, var(--amber) 122deg, transparent 124deg,
+    transparent 140deg, var(--amber) 142deg, transparent 144deg,
+    transparent 160deg, var(--amber) 162deg, transparent 164deg,
+    transparent 180deg, var(--amber) 182deg, transparent 184deg,
+    transparent 200deg, var(--amber) 202deg, transparent 204deg,
+    transparent 220deg, var(--amber) 222deg, transparent 224deg,
+    transparent 240deg, var(--amber) 242deg, transparent 244deg,
+    transparent 260deg, var(--amber) 262deg, transparent 264deg,
+    transparent 280deg, var(--amber) 282deg, transparent 284deg,
+    transparent 300deg, var(--amber) 302deg, transparent 304deg,
+    transparent 320deg, var(--amber) 322deg, transparent 324deg,
+    transparent 340deg, var(--amber) 342deg, transparent 344deg
+  );
+  animation: slow-spin 40s linear infinite;
+  border-radius: 50%;
+}
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+
+/* ============================
+   HERO
+   ============================ */
+.hero {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 52px 20px 44px;
+  max-width: 660px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--amber); color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 12px; letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 16px; border-radius: 999px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(245,158,11,0.35);
+}
+.hero-sun {
+  font-size: 64px; line-height: 1;
+  display: block; margin-bottom: 16px;
+  animation: sun-pulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 18px rgba(245,158,11,0.5));
+}
+@keyframes sun-pulse {
+  0%,100% { transform: scale(1) rotate(-3deg); }
+  50%      { transform: scale(1.06) rotate(3deg); }
+}
+.hero h1 {
+  font-family: var(--font-brand);
+  font-weight: 800;
+  font-size: clamp(28px, 6vw, 50px);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 14px;
+  /* ✅ Better Vietnamese diacritic spacing */
+  word-spacing: 2px;
+}
+.hero h1 em { font-style: normal; color: var(--amber-deep); }
+
+.hero-sub {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink-mid);
+  max-width: 460px; margin: 0 auto 28px;
+  letter-spacing: 0.01em;
+}
+
+/* Stats */
+.stats-bar {
+  display: inline-flex;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+.stat-item { padding: 14px 28px; text-align: center; position: relative; }
+.stat-item + .stat-item::before {
+  content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 1px; background: var(--border);
+}
+.stat-num {
+  font-family: var(--font-brand);
+  font-weight: 800; font-size: 26px;
+  color: var(--amber-deep); display: block;
+}
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 600;
+  color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* ============================
+   MAIN GRID
+   ============================ */
+.page-wrap {
+  position: relative; z-index: 10;
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 20px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "form preview" "qr qr";
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .page-wrap {
+    grid-template-columns: 1fr;
+    grid-template-areas: "form" "preview" "qr";
+  }
+}
+
+/* ============================
+   CARD BASE
+   ============================ */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1.5px solid var(--border);
+}
+
+/* ============================
+   FORM CARD
+   ============================ */
+.form-card { grid-area: form; padding: 32px 28px; }
+@media (max-width: 480px) { .form-card { padding: 22px 18px; } }
+
+.card-heading {
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 17px;
+  color: var(--ink); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 9px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--border);
+  line-height: 1.5;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 12px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 7px;
+}
+.field input, .field textarea {
+  width: 100%;
+  background: var(--amber-pale);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  font-family: var(--font-ui);
+  font-size: 15px; color: var(--ink);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  resize: none;
+  /* ✅ Proper Vietnamese IME support */
+  ime-mode: active;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+.field input:focus, .field textarea:focus {
+  border-color: var(--amber);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.10);
+}
+.field input::placeholder, .field textarea::placeholder {
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+}
+.char-hint {
+  text-align: right; font-size: 11px;
+  color: var(--ink-muted); margin-top: 4px; transition: color .2s;
+  font-family: var(--font-ui);
+}
+.char-hint.warn { color: #EF4444; }
+
+/* Gift picker */
+.gift-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.gift-btn {
+  aspect-ratio: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  background: var(--amber-pale);
+  border: 2.5px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all .22s var(--ease);
+  padding: 6px 4px;
+  font-family: var(--font-ui);
+}
+.gift-btn .gift-emoji { font-size: 24px; line-height: 1; }
+.gift-btn .gift-name {
+  font-family: var(--font-ui);
+  font-size: 9.5px; font-weight: 700;
+  color: var(--ink-soft); text-align: center; line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.gift-btn:hover { transform: translateY(-2px); background: var(--amber-soft); }
+.gift-btn.active {
+  border-color: var(--amber-deep);
+  background: var(--amber-soft);
+  box-shadow: 0 4px 14px rgba(245,158,11,0.28);
+  transform: translateY(-3px) scale(1.05);
+}
+.gift-btn.active .gift-name { color: var(--amber-deep); }
+
+.s-divider { border: none; border-top: 1.5px dashed var(--border); margin: 22px 0; }
+
+.btn-generate {
+  width: 100%;
+  background: linear-gradient(135deg, var(--amber) 0%, var(--coral) 100%);
+  color: var(--ink);
+  border: none; border-radius: var(--radius-md);
+  padding: 15px 24px;
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all .25s var(--ease);
+  box-shadow: 0 4px 18px rgba(245,158,11,0.38);
+  letter-spacing: 0.02em;
+}
+.btn-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,0.48); }
+.btn-generate:active { transform: translateY(0); }
+
+/* ============================
+   PREVIEW COLUMN
+   ============================ */
+.preview-col { grid-area: preview; position: sticky; top: 20px; }
+.preview-label {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+
+/* ============================
+   GREETING CARD — ✅ Vietnamese-safe
+   ============================ */
+.greeting-card {
+  position: relative;
+  width: 100%; max-width: 380px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 4px 6px 0 rgba(0,0,0,0.04);
+  transition: transform .5s cubic-bezier(.34,1.3,.64,1), box-shadow .4s;
+  cursor: default;
+  background: white;
+}
+.greeting-card:hover {
+  transform: rotateY(-4deg) rotateX(2deg) translateY(-5px);
+  box-shadow: 18px 28px 60px rgba(0,0,0,0.13);
+}
+
+.card-band {
+  height: 10px;
+  background: linear-gradient(90deg, var(--amber) 0%, var(--coral) 60%, #FBBF24 100%);
+}
+
+.card-body {
+  padding: 28px 26px 22px;
+  /* ✅ Subtle lined paper — doesn't clash with tall Vietnamese chars */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(245,158,11,0.06) 32px
+    );
+  min-height: 260px;
+  position: relative;
+}
+
+.card-watermark {
+  position: absolute; bottom: 14px; right: 14px;
+  font-size: 80px; line-height: 1;
+  opacity: 0.05; pointer-events: none; user-select: none;
+}
+
+.card-gift-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber-soft);
+  border: 1.5px solid rgba(245,158,11,0.3);
+  border-radius: 999px; padding: 4px 14px;
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 13px;
+  color: var(--amber-deep); margin-bottom: 18px;
+  letter-spacing: 0.02em;
+}
+
+/* ✅ THE KEY FIX: Patrick Hand + generous line-height + no letter clipping */
+.card-text {
+  font-family: var(--font-card);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink);
+  /* ✅ Critical for Vietnamese: tall diacritics need room above AND below */
+  line-height: 1.9;
+  letter-spacing: 0.015em;
+  word-spacing: 1px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 110px;
+  /* ✅ Prevent clipping of top diacritics (ắ ề ổ etc.) */
+  padding-top: 4px;
+  overflow: visible;
+}
+
+.card-text .placeholder-ghost {
+  color: rgba(0,0,0,0.22);
+  font-style: italic;
+  font-family: var(--font-card);
+}
+.card-text .highlight-name { color: var(--amber-deep); font-weight: 400; }
+.card-text .highlight-gift { color: var(--coral-deep); font-weight: 400; }
+
+.card-divider {
+  border: none; border-top: 1.5px dashed rgba(0,0,0,0.1);
+  margin: 18px 0 14px;
+}
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-from {
+  font-family: var(--font-card);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+.card-stamp {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--amber) 0%, var(--coral) 100%);
+  border-radius: 10px; border: 2px solid rgba(255,255,255,0.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 2px 8px rgba(245,158,11,0.35);
+  transform: rotate(5deg);
+}
+.card-bottom-band {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--amber) 0px, var(--amber) 12px,
+    var(--coral) 12px, var(--coral) 24px,
+    #FBBF24 24px, #FBBF24 36px
+  );
+  opacity: 0.5;
+}
+
+.greeting-card.appear {
+  animation: card-pop 0.65s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes card-pop {
+  from { opacity: 0; transform: scale(0.8) rotateY(-20deg) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) rotateY(0) translateY(0); }
+}
+
+/* Action buttons */
+.action-row {
+  display: none;
+  flex-direction: column; gap: 9px;
+  margin-top: 16px;
+}
+.action-row.visible { display: flex; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 14px;
+  padding: 13px 20px; cursor: pointer;
+  transition: all .22s var(--ease); width: 100%;
+  text-decoration: none; letter-spacing: 0.02em;
+}
+.btn-download { background: var(--ink); color: white; box-shadow: 0 4px 14px rgba(28,20,8,0.2); }
+.btn-download:hover { background: #2D2410; transform: translateY(-1px); }
+.btn-reset { background: var(--amber-pale); color: var(--ink-mid); border: 2px solid var(--border); }
+.btn-reset:hover { background: var(--amber-soft); }
+
+/* ============================
+   QR / DONATE SECTION — MoMo
+   ============================ */
+.qr-section { grid-area: qr; }
+
+.qr-card {
+  padding: 36px 32px;
+  background: linear-gradient(135deg, #1C1408 0%, #2D1F0A 60%, #3D2A10 100%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.qr-card::before {
+  content: '☀️';
+  position: absolute; right: 24px; top: 20px;
+  font-size: 100px; opacity: 0.05;
+  pointer-events: none; user-select: none; line-height: 1;
+}
+
+/* MoMo accent strip */
+.qr-card::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #A50064 0%, #D82D8B 50%, #A50064 100%);
+}
+
+.qr-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(245,158,11,0.18);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 999px; padding: 4px 14px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 12px;
+}
+.qr-title {
+  font-family: var(--font-brand);
+  font-weight: 800; font-size: 24px;
+  color: white; margin-bottom: 8px; line-height: 1.25;
+  word-spacing: 2px;
+}
+.qr-title span { color: var(--amber); }
+
+.qr-desc {
+  font-family: var(--font-ui);
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  line-height: 1.8; max-width: 340px; margin-bottom: 22px;
+  letter-spacing: 0.01em;
+}
+
+/* Account rows */
+.account-info { display: flex; flex-direction: column; gap: 10px; }
+.account-row {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 12px 16px;
+}
+.account-row-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+.account-row-body { flex: 1; min-width: 0; }
+.account-row-label {
+  font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 2px;
+}
+.account-row-value {
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 15px; color: white;
+  letter-spacing: 0.02em;
+}
+
+/* MoMo badge */
+.momo-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #A50064;
+  border-radius: 6px; padding: 3px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px; font-weight: 800; color: white;
+  letter-spacing: 0.5px;
+}
+
+.btn-copy-stk {
+  background: var(--amber); color: var(--ink);
+  border: none; border-radius: 8px;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-weight: 700; font-size: 12px;
+  cursor: pointer; flex-shrink: 0;
+  transition: all .2s var(--ease);
+  letter-spacing: 0.02em;
+}
+.btn-copy-stk:hover { background: var(--amber-deep); color: white; }
+
+/* QR box */
+.qr-box { text-align: center; flex-shrink: 0; }
+.qr-image-wrap {
+  width: 180px; height: 180px;
+  background: white;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border: 3px solid rgba(165,0,100,0.3);
+}
+.qr-image-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
+.qr-scan-label {
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.qr-platform-icons {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px;
+}
+.qr-platform-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; padding: 3px 8px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,0.5);
+}
+
+@media (max-width: 760px) {
+  .qr-card { grid-template-columns: 1fr; padding: 24px 18px; gap: 20px; }
+  .qr-card::before { display: none; }
+  .qr-box { order: -1; }
+  .qr-image-wrap { width: 160px; height: 160px; }
+  .qr-card::after { width: 100%; height: 4px; top: 0; bottom: auto; right: 0; left: 0;
+    background: linear-gradient(90deg, #A50064 0%, #D82D8B 50%, #A50064 100%); }
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.site-footer {
+  position: relative; z-index: 10;
+  text-align: center; padding: 28px 20px 48px;
+  border-top: 1.5px dashed var(--border); margin: 0 20px;
+}
+.site-footer p {
+  font-family: var(--font-ui);
+  font-size: 13px; color: var(--ink-soft);
+  line-height: 1.8; letter-spacing: 0.01em;
+}
+.site-footer strong { color: var(--amber-deep); }
+
+/* ============================
+   TOAST
+   ============================ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--ink); color: white;
+  border-radius: 999px; padding: 11px 22px;
+  font-family: var(--font-ui);
+  font-weight: 600; font-size: 14px;
+  z-index: 9999; opacity: 0;
+  transition: transform .4s cubic-bezier(.34,1.45,.64,1), opacity .3s;
+  white-space: nowrap; pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  letter-spacing: 0.01em;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CONFIG — chỉnh thông tin tại đây
+     ============================================================ -->
+<script>
+  const ACCOUNT_NAME   = "LE THANH KHANG";
+  const ACCOUNT_NUMBER = "PSG2615019100000008";
+  const BANK_NAME      = "MoMo";
+  /* Dán URL ảnh QR vào đây — hoặc để trống dùng placeholder */
+  const QR_IMAGE_URL   = "";
+</script>
+<!-- ============================================================ -->
+
+<div class="page-bg"></div>
+<div class="sun-rays"></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-eyebrow">🌻 Chiến Dịch Thiện Nguyện · Dự Án Nắng</div>
+  <span class="hero-sun">☀️</span>
+  <h1>Gửi Một Chút <em>Nắng</em><br>Đến Các Em Nhỏ</h1>
+  <p class="hero-sub">Viết lời chúc yêu thương — mỗi tờ thiệp là một tia nắng ấm đến các em nhỏ khó khăn trên khắp Việt Nam.</p>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="statCards">0</span>
+      <span class="stat-label">☀️ Tia nắng đã gửi</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statDonors">0</span>
+      <span class="stat-label">💛 Lượt quyên góp</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN GRID ===== -->
+<div class="page-wrap">
+
+  <!-- FORM -->
+  <div class="form-card card">
+    <div class="card-heading">✍️ Viết lời chúc của bạn</div>
+
+    <div class="field">
+      <label>Tên cô / chú 👤</label>
+      <input type="text" id="senderInput"
+        placeholder="Nhập tên của bạn..." maxlength="40" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label>Lời nhắn gửi các em 💌</label>
+      <textarea id="messageInput" rows="4"
+        placeholder="Ví dụ: Chúc con luôn vui vẻ, học thật giỏi và mơ thật nhiều nhé! ✨"
+        maxlength="180"></textarea>
+      <div class="char-hint" id="charHint">0 / 180 ký tự</div>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="field">
+      <label>Chọn món quà tượng trưng 🎁</label>
+      <div class="gift-grid" id="giftGrid">
+        <button class="gift-btn active" data-gift="hộp sữa" data-emoji="🥛">
+          <span class="gift-emoji">🥛</span>
+          <span class="gift-name">Hộp sữa</span>
+        </button>
+        <button class="gift-btn" data-gift="quyển tập" data-emoji="📓">
+          <span class="gift-emoji">📓</span>
+          <span class="gift-name">Quyển tập</span>
+        </button>
+        <button class="gift-btn" data-gift="cây bút" data-emoji="✏️">
+          <span class="gift-emoji">✏️</span>
+          <span class="gift-name">Cây bút</span>
+        </button>
+        <button class="gift-btn" data-gift="bữa ăn" data-emoji="🍱">
+          <span class="gift-emoji">🍱</span>
+          <span class="gift-name">Bữa ăn</span>
+        </button>
+        <button class="gift-btn" data-gift="yêu thương" data-emoji="💝">
+          <span class="gift-emoji">💝</span>
+          <span class="gift-name">Yêu thương</span>
+        </button>
+      </div>
+    </div>
+
+    <hr class="s-divider">
+
+    <button class="btn-generate" id="generateBtn" onclick="generateCard()">
+      ☀️ Tạo Thiệp Nắng
+    </button>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-col">
+    <div class="preview-label">👇 Xem trước thiệp của bạn</div>
+
+    <div class="greeting-card" id="greetingCard">
+      <div class="card-band"></div>
+      <div class="card-body">
+        <div class="card-watermark">☀️</div>
+        <div class="card-gift-badge" id="cardGiftBadge">🥛 Hộp sữa</div>
+        <div class="card-text" id="cardText">
+          <span class="placeholder-ghost">Hôm nay con vừa được...</span>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-footer">
+          <div class="card-from">Từ Một Chút Nắng ☀️</div>
+          <div class="card-stamp" id="cardStamp">🥛</div>
+        </div>
+      </div>
+      <div class="card-bottom-band"></div>
+    </div>
+
+    <div class="action-row" id="actionRow">
+      <button class="btn btn-download" onclick="downloadPNG()">📥 Tải ảnh PNG</button>
+      <button class="btn btn-reset" onclick="resetAll()">🔄 Viết thiệp mới</button>
+    </div>
+  </div>
+
+  <!-- QR DONATE -->
+  <div class="qr-section">
+    <div class="qr-card">
+
+      <div class="qr-info">
+        <div class="qr-eyebrow">💛 Góp Quỹ Một Chút Nắng</div>
+        <div class="qr-title">Một chút <span>nắng</span><br>từ trái tim bạn</div>
+        <p class="qr-desc">Mỗi đồng quyên góp sẽ được dùng để mua sữa, tập vở và bữa ăn cho các em nhỏ vùng khó khăn. Minh bạch — chi tiêu gì biết ngay.</p>
+
+        <div class="account-info">
+          <div class="account-row">
+            <div class="account-row-icon">📱</div>
+            <div class="account-row-body">
+              <div class="account-row-label">Nền tảng</div>
+              <div class="account-row-value">
+                <span class="momo-badge">MoMo</span>
+              </div>
+            </div>
+          </div>
+          <div class="account-row">
+            <div class="account-row-icon">🔢</div>
+            <div class="account-row-body">
+              <div class="account-row-label">Số tài khoản / SĐT MoMo</div>
+              <div class="account-row-value" id="displayAccountNumber">—</div>
+            </div>
+            <button class="btn-copy-stk" onclick="copySTK()">Sao chép</button>
+          </div>
+          <div class="account-row">
+            <div class="account-row-icon">👤</div>
+            <div class="account-row-body">
+              <div class="account-row-label">Chủ tài khoản</div>
+              <div class="account-row-value" id="displayAccountName">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-image-wrap" id="qrImageWrap"></div>
+        <div class="qr-scan-label">Quét để góp quỹ</div>
+        <div class="qr-platform-icons">
+          <div class="qr-platform-pill">MoMo</div>
+          <div class="qr-platform-pill">VietQR</div>
+          <div class="qr-platform-pill">Napas 247</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<footer class="site-footer">
+  <p>Made with ☀️ by <strong>Dự Án Nắng</strong> — Một chút yêu thương, một tia nắng ấm 🌻</p>
+  <p>Minh bạch quỹ · Chi tiêu gì biết ngay · Trao tận tay các em nhỏ</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================= JS ============================= -->
+<script>
+/* ---- STATE ---- */
+const S = { sender:'', message:'', gift:'hộp sữa', giftEmoji:'🥛', generated:false };
+
+/* ---- INIT ---- */
+window.addEventListener('DOMContentLoaded', () => {
+  // Counters
+  animateNum('statCards',  0, +(localStorage.getItem('nang_cards')  || 0), 800);
+  animateNum('statDonors', 0, +(localStorage.getItem('nang_donors') || 0), 800);
+
+  // Bank info
+  document.getElementById('displayAccountNumber').textContent = ACCOUNT_NUMBER || '—';
+  document.getElementById('displayAccountName').textContent   = ACCOUNT_NAME   || '—';
+
+  // QR
+  renderQR();
+
+  // Listeners
+  document.getElementById('senderInput').addEventListener('input', e => {
+    S.sender = e.target.value.trim();
+    if (S.generated) renderPreview();
+  });
+  document.getElementById('messageInput').addEventListener('input', e => {
+    S.message = e.target.value;
+    const l = e.target.value.length;
+    const el = document.getElementById('charHint');
+    el.textContent = `${l} / 180 ký tự`;
+    el.classList.toggle('warn', l > 160);
+    if (S.generated) renderPreview();
+  });
+  document.querySelectorAll('.gift-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gift-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      S.gift = btn.dataset.gift;
+      S.giftEmoji = btn.dataset.emoji;
+      if (S.generated) renderPreview();
+    });
+  });
+});
+
+/* ---- QR ---- */
+function renderQR() {
+  const wrap = document.getElementById('qrImageWrap');
+  if (QR_IMAGE_URL && QR_IMAGE_URL.trim()) {
+    const img = document.createElement('img');
+    img.src = QR_IMAGE_URL;
+    img.alt = 'QR Góp quỹ MoMo';
+    img.onerror = () => buildQRPlaceholder(wrap);
+    wrap.appendChild(img);
+  } else {
+    buildQRPlaceholder(wrap);
+  }
+}
+
+function buildQRPlaceholder(wrap) {
+  wrap.innerHTML = '';
+  wrap.style.flexDirection = 'column';
+  wrap.style.gap = '6px';
+
+  // Mini QR grid
+  const p = [1,1,1,0,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1,1,1,1,0,0,1,0,0,1,1,1,1,0,1,1,1];
+  const grid = document.createElement('div');
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:2px;';
+  p.forEach(v => {
+    const c = document.createElement('div');
+    c.style.cssText = `width:14px;height:14px;border-radius:2px;background:${v ? '#A50064' : 'transparent'};`;
+    grid.appendChild(c);
+  });
+
+  const lbl = document.createElement('div');
+  lbl.style.cssText = 'font-family:var(--font-ui);font-size:9px;color:var(--ink-soft);font-weight:700;text-align:center;letter-spacing:.5px;text-transform:uppercase;margin-top:4px';
+  lbl.textContent = 'Thêm QR_IMAGE_URL';
+
+  wrap.appendChild(grid);
+  wrap.appendChild(lbl);
+}
+
+/* ---- GENERATE ---- */
+function generateCard() {
+  if (!document.getElementById('senderInput').value.trim()) {
+    shake(document.getElementById('senderInput'));
+    showToast('💬 Hãy nhập tên của bạn nhé!');
+    return;
+  }
+  S.sender  = document.getElementById('senderInput').value.trim();
+  S.message = document.getElementById('messageInput').value.trim();
+
+  const cards = +(localStorage.getItem('nang_cards') || 0) + 1;
+  localStorage.setItem('nang_cards', cards);
+  animateNum('statCards', cards - 1, cards, 500);
+
+  S.generated = true;
+  renderPreview();
+
+  const card = document.getElementById('greetingCard');
+  card.classList.remove('appear');
+  void card.offsetWidth;
+  card.classList.add('appear');
+
+  document.getElementById('actionRow').classList.add('visible');
+
+  if (window.innerWidth <= 760)
+    document.querySelector('.preview-col').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  showToast('🌻 Thiệp Nắng đã được tạo!');
+}
+
+/* ---- RENDER PREVIEW ---- */
+function renderPreview() {
+  const name  = S.sender    || 'cô/chú';
+  const gift  = S.gift      || 'yêu thương';
+  const emoji = S.giftEmoji || '💝';
+
+  document.getElementById('cardGiftBadge').innerHTML = `${emoji} ${cap(gift)}`;
+  document.getElementById('cardStamp').textContent   = emoji;
+
+  // Build card text — plain text nodes for safe Vietnamese rendering
+  const el = document.getElementById('cardText');
+  el.innerHTML = '';
+
+  // Line 1
+  el.appendChild(t('Hôm nay con vừa được '));
+  const g = document.createElement('span');
+  g.className = 'highlight-gift';
+  g.textContent = gift + '!';
+  el.appendChild(g);
+
+  el.appendChild(document.createElement('br'));
+
+  // Line 2
+  el.appendChild(t('Con cảm ơn '));
+  const n = document.createElement('span');
+  n.className = 'highlight-name';
+  n.textContent = name;
+  el.appendChild(n);
+
+  el.appendChild(document.createElement('br'));
+
+  // Line 3
+  el.appendChild(t('đã yêu thương con ạ! ❤️'));
+
+  // Extra message
+  if (S.message) {
+    el.appendChild(document.createElement('br'));
+    el.appendChild(document.createElement('br'));
+    el.appendChild(t(S.message));
+  }
+}
+
+function t(str) {
+  const node = document.createTextNode(str);
+  return node;
+}
+
+/* ---- DOWNLOAD ---- */
+function downloadPNG() {
+  const card = document.getElementById('greetingCard');
+  showToast('⏳ Đang xuất ảnh...');
+  html2canvas(card, {
+    scale: 3, useCORS: true, backgroundColor: null, logging: false,
+    onclone: doc => {
+      const c = doc.getElementById('greetingCard');
+      if (c) { c.style.transform = 'none'; c.style.maxWidth = '380px'; }
+    }
+  }).then(canvas => {
+    const a = document.createElement('a');
+    a.download = `mot-chut-nang-${Date.now()}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    const donors = +(localStorage.getItem('nang_donors') || 0) + 1;
+    localStorage.setItem('nang_donors', donors);
+    animateNum('statDonors', donors - 1, donors, 400);
+    showToast('✅ Đã tải thiệp thành công!');
+  }).catch(() => showToast('❌ Lỗi xuất ảnh, thử lại nhé!'));
+}
+
+/* ---- COPY STK ---- */
+function copySTK() {
+  const val = ACCOUNT_NUMBER;
+  (navigator.clipboard ? navigator.clipboard.writeText(val) : Promise.reject())
+    .catch(() => {
+      const t = document.createElement('textarea');
+      t.value = val; document.body.appendChild(t);
+      t.select(); document.execCommand('copy');
+      document.body.removeChild(t);
+    })
+    .finally(() => showToast('🔢 Đã sao chép số tài khoản!'));
+  showToast('🔢 Đã sao chép số tài khoản!');
+}
+
+/* ---- RESET ---- */
+function resetAll() {
+  document.getElementById('senderInput').value = '';
+  document.getElementById('messageInput').value = '';
+  document.getElementById('charHint').textContent = '0 / 180 ký tự';
+  document.getElementById('charHint').classList.remove('warn');
+  S.sender = ''; S.message = ''; S.generated = false;
+
+  const el = document.getElementById('cardText');
+  el.innerHTML = '';
+  const ph = document.createElement('span');
+  ph.className = 'placeholder-ghost';
+  ph.textContent = 'Hôm nay con vừa được...';
+  el.appendChild(ph);
+
+  document.getElementById('cardGiftBadge').innerHTML = '🥛 Hộp sữa';
+  document.getElementById('cardStamp').textContent   = '🥛';
+  document.getElementById('greetingCard').classList.remove('appear');
+  document.getElementById('actionRow').classList.remove('visible');
+
+  document.querySelectorAll('.gift-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.gift-btn[data-gift="hộp sữa"]').classList.add('active');
+  S.gift = 'hộp sữa'; S.giftEmoji = '🥛';
+}
+
+/* ---- UTILS ---- */
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function shake(el) {
+  el.style.outline = '2.5px solid #EF4444'; el.focus();
+  setTimeout(() => el.style.outline = '', 1400);
+}
+
+function animateNum(id, from, to, dur) {
+  const el = document.getElementById(id); if (!el) return;
+  const s = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - s) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = to;
+  })(performance.now());
+}
+</script>
+</body>
+</html>
